@@ -1,0 +1,19 @@
+[Unit]
+Description=Yukino desktop companion (Quickshell)
+PartOf=graphical-session.target
+After=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+ConditionEnvironment=HYPRLAND_INSTANCE_SIGNATURE
+StartLimitIntervalSec=60
+StartLimitBurst=3
+
+[Service]
+Type=simple
+ExecStart=%h/.local/share/yukino-pet/run.sh
+Restart=on-failure
+RestartSec=4s
+TimeoutStopSec=5s
+Slice=app.slice
+
+[Install]
+WantedBy=graphical-session.target
